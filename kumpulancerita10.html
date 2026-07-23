@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Kumpulan Cerita CD - 10 Judul</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        :root {
+            --primary: #1e293b;
+            --primary-light: #334155;
+            --bg: #f5f7fb;
+            --card-bg: #ffffff;
+            --text: #0f172a;
+            --text-secondary: #64748b;
+            --border: #f1f5f9;
+            --shadow: 0 8px 18px rgba(0,0,0,0.06);
+            --radius: 20px;
+            --transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        [data-theme="dark"] {
+            --primary: #e2e8f0;
+            --primary-light: #94a3b8;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #334155;
+            --shadow: 0 8px 18px rgba(0,0,0,0.3);
+        }
+
+        body {
+            background: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 8px;
+            transition: background var(--transition);
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 420px;
+            height: 100vh;
+            max-height: 920px;
+            background: var(--card-bg);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            transition: background var(--transition);
+        }
+
+        /* HEADER */
+        .header {
+            padding: 16px 20px 12px 20px;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
+            transition: background var(--transition);
+            z-index: 10;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.5px;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .header h1:active {
+            transform: scale(0.95);
+            opacity: 0.7;
+        }
+
+        .header h1 i {
+            color: #ef4444;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .header-actions button {
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 6px 8px;
+            border-radius: 30px;
+            transition: all 0.15s;
+        }
+
+        .header-actions button:active {
+            background: var(--border);
+            transform: scale(0.92);
+        }
+
+        .header-actions button.active {
+            color: var(--text);
+            background: var(--border);
+        }
+
+        .search-bar {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            background: var(--bg);
+            border-radius: 30px;
+            padding: 4px 16px;
+            gap: 10px;
+            transition: background var(--transition);
+        }
+
+        .search-bar i {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 8px 0;
+            font-size: 0.9rem;
+            color: var(--text);
+            outline: none;
+        }
+
+        .search-bar input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .search-bar .clear-search {
+            cursor: pointer;
+            color: var(--text-secondary);
+            padding: 4px;
+            display: none;
+        }
+
+        .search-bar .clear-search.visible {
+            display: block;
+        }
+
+        /* GRID CONTENT */
+        .grid-wrapper {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 8px 12px 8px 12px;
+            background: var(--bg);
+            transition: background var(--transition);
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+        }
+
+        .grid-wrapper::-webkit-scrollbar {
+            width: 0;
+            background: transparent;
+        }
+        .grid-wrapper {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .grid-track {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            padding: 4px 0 4px 0;
+        }
+
+        /* cover card */
+        .cover-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 8px 12px 8px;
+            user-select: none;
+            -webkit-user-select: none;
+            pointer-events: auto;
+            transition: all var(--transition);
+            position: relative;
+            animation: fadeInUp 0.4s ease forwards;
+        }
+
+        .cover-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+        }
+
+        .cover-card .cover-img {
+            width: 100%;
+            aspect-ratio: 3/4;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(145deg, #f0f4fa, #e6ecf3);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+            margin-bottom: 8px;
+        }
+
+        .cover-img .pdf-thumbnail {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .cover-img .loading-cover {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            font-size: 2rem;
+            background: linear-gradient(145deg, #f0f4fa, #e6ecf3);
+        }
+
+        .cover-card .judul {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text);
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
+            padding: 0 4px;
+            transition: color var(--transition);
+        }
+
+        .cover-card .penulis {
+            font-size: 0.6rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
+            text-align: center;
+            transition: color var(--transition);
+        }
+
+        .btn-baca {
+            margin-top: 8px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 6px 12px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            letter-spacing: 0.3px;
+            pointer-events: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-baca:active {
+            transform: scale(0.96);
+            opacity: 0.8;
+        }
+
+        .btn-baca i {
+            font-size: 0.65rem;
+        }
+
+        /* FOOTER */
+        .footer {
+            flex-shrink: 0;
+            padding: 12px 20px 16px 20px;
+            background: var(--card-bg);
+            border-top: 1px solid var(--border);
+            text-align: center;
+            transition: background var(--transition);
+        }
+
+        .footer .copyright {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .footer .footer-link {
+            display: inline-block;
+            font-size: 0.75rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 20px;
+            transition: all 0.15s;
+            background: var(--bg);
+        }
+
+        .footer .footer-link:active {
+            transform: scale(0.95);
+            opacity: 0.7;
+        }
+
+        .footer .footer-link i {
+            margin-right: 6px;
+            font-size: 0.7rem;
+        }
+
+        /* POPUP OVERLAY */
+        .popup-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            border-radius: 32px;
+        }
+
+        .popup-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .popup-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 24px 20px 28px 20px;
+            max-width: 340px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+
+        .popup-overlay.active .popup-card {
+            transform: scale(1) translateY(0);
+        }
+
+        .popup-card .popup-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 30px;
+            transition: all 0.15s;
+        }
+
+        .popup-card .popup-close:active {
+            background: var(--border);
+            transform: scale(0.9);
+        }
+
+        .popup-card .popup-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 16px;
+            padding-right: 30px;
+            text-align: center;
+        }
+
+        .popup-card .popup-title i {
+            color: #ef4444;
+            margin-right: 6px;
+        }
+
+        .popup-card .popup-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .popup-card .popup-links a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            background: var(--bg);
+            border-radius: 16px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.15s;
+            border: 1px solid var(--border);
+        }
+
+        .popup-card .popup-links a:active {
+            transform: scale(0.97);
+            background: var(--border);
+        }
+
+        .popup-card .popup-links a i {
+            font-size: 1rem;
+            color: var(--primary);
+            width: 20px;
+            text-align: center;
+        }
+
+        .popup-card .popup-links a .link-arrow {
+            margin-left: auto;
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+        }
+
+        .popup-card .popup-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* PDF VIEWER OVERLAY */
+        .pdf-viewer-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--card-bg);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            border-radius: 32px;
+            overflow: hidden;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .pdf-viewer-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .pdf-toolbar {
+            padding: 12px 16px;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+            transition: background var(--transition);
+        }
+
+        .pdf-toolbar .back-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--text);
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 30px;
+            transition: 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pdf-toolbar .back-btn:active {
+            background: var(--border);
+        }
+
+        .pdf-toolbar .pdf-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1;
+        }
+
+        .pdf-toolbar .pdf-title span {
+            font-weight: 400;
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            margin-left: 6px;
+        }
+
+        .pdf-toolbar .pdf-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .pdf-toolbar .pdf-actions button {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            transition: all 0.15s;
+        }
+
+        .pdf-toolbar .pdf-actions button:active {
+            background: var(--border);
+        }
+
+        .pdf-iframe-wrapper {
+            flex: 1;
+            background: var(--bg);
+            position: relative;
+            overflow: hidden;
+        }
+        .pdf-iframe-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: white;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 400px) {
+            .header h1 { font-size: 1.1rem; }
+            .grid-track { gap: 12px; }
+            .popup-card { padding: 20px 16px 24px 16px; }
+            .popup-card .popup-links a { font-size: 0.8rem; padding: 10px 14px; }
+        }
+        @media (max-width: 360px) {
+            .grid-track { gap: 10px; }
+            .cover-card { padding: 10px 6px; }
+        }
+
+        /* ANIMASI */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cover-card {
+            animation: fadeInUp 0.4s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container" id="appContainer">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="header-top">
+                <h1 id="logoTitle"><i class="fas fa-book"></i> Kumpulan Cerita CD - 10 Judul</h1>
+                <div class="header-actions">
+                    <button id="themeToggle" title="Ganti Tema"><i class="fas fa-moon"></i></button>
+                </div>
+            </div>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Cari judul cerita..." />
+                <span class="clear-search" id="clearSearch"><i class="fas fa-times-circle"></i></span>
+            </div>
+        </div>
+
+        <!-- GRID CONTENT -->
+        <div class="grid-wrapper" id="gridWrapper">
+            <div class="grid-track" id="gridTrack"></div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <div class="copyright">&copy; 2026 Cerita CD</div>
+            <a href="https://winme.id/cerita-cd" target="_blank" class="footer-link" id="footerLink">
+                <i class="fas fa-globe"></i> winme.id/cerita-cd
+            </a>
+        </div>
+
+        <!-- POPUP OVERLAY -->
+        <div class="popup-overlay" id="popupOverlay">
+            <div class="popup-card">
+                <button class="popup-close" id="popupClose"><i class="fas fa-times"></i></button>
+                <div class="popup-title">
+                    <i class="fas fa-book-open"></i> Baca Cerita-cerita lainnya disini:
+                </div>
+                <div class="popup-links">
+                    <a href="https://karyakarsa.com/crossdresservip" target="_blank">
+                        <i class="fas fa-link"></i>
+                        karyakarsa.com/crossdresservip
+                        <span class="link-arrow"><i class="fas fa-external-link-alt"></i></span>
+                    </a>
+                    <a href="https://karyakarsa.com/CrossdresserSurabaya" target="_blank">
+                        <i class="fas fa-link"></i>
+                        karyakarsa.com/CrossdresserSurabaya
+                        <span class="link-arrow"><i class="fas fa-external-link-alt"></i></span>
+                    </a>
+                    <a href="https://karyakarsa.com/ceritaceria28" target="_blank">
+                        <i class="fas fa-link"></i>
+                        karyakarsa.com/ceritaceria28
+                        <span class="link-arrow"><i class="fas fa-external-link-alt"></i></span>
+                    </a>
+                </div>
+                <div class="popup-subtitle">Klik link untuk membuka di tab baru</div>
+            </div>
+        </div>
+
+        <!-- PDF VIEWER OVERLAY -->
+        <div class="pdf-viewer-overlay" id="pdfViewer">
+            <div class="pdf-toolbar">
+                <button class="back-btn" id="closePdfBtn"><i class="fas fa-arrow-left"></i></button>
+                <div class="pdf-title" id="pdfTitle">Judul <span>• Halaman 1</span></div>
+                <div class="pdf-actions">
+                    <button id="closePdfBtnAlt"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+            <div class="pdf-iframe-wrapper">
+                <iframe id="pdfFrame" src=""></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function(){
+            // DATA EBOOK
+            const ebookData = [
+                { id: 1, judul: "Suamiku Disekap Waria", penulis: "Cerita CD", fileId: "12uhhoF2ZVvdCjaBahHNyBsrB9sn3Ra4s" },
+                { id: 2, judul: "Perjalanan Menemukan Jati Diri", penulis: "Cerita CD", fileId: "19zCG8HhOoUhKGEQeM3epXnS5ED6Mm2SP" },
+                { id: 3, judul: "Liburan di Rumah Tante", penulis: "Cerita CD", fileId: "1qgBXCCS-yavkagPUdvfEbT6l2FGjs8Cc" },
+                { id: 4, judul: "Bayangan yang tak Tersapa", penulis: "Cerita CD", fileId: "1IAn5_nZiH7sPxd1IXfg4PAkhAMODfWbP" },
+                { id: 5, judul: "Ada Senang, Ada Duka", penulis: "Cerita CD", fileId: "1VubCkA80UYcHkv02Rp7jTT886oa3BO9s" },
+                { id: 6, judul: "Indahnya Digoda Cowok", penulis: "Cerita CD", fileId: "1_3CbkX2B2eqGv4zzxC8KlagQEIZkceAX" },
+                { id: 7, judul: "Kisah Cinta Luvy", penulis: "Cerita CD", fileId: "1OlQU0oCK0GOxMsBh2UXSESgZnY7iu3Up" },
+                { id: 8, judul: "Malam Biru Ketika Istri Mengajariku Berani", penulis: "Cerita CD", fileId: "1VPxtB_MWQlE7sqUIGlmQCS194SwT9sMo" },
+                { id: 9, judul: "Ku Jual Suamiku", penulis: "Cerita CD", fileId: "1OqwbiNc-qxZ07A71V3Whc_9GQMcemxIQ" },
+                { id: 10, judul: "Pake Bra Waktu Ronda Malam", penulis: "Cerita CD", fileId: "1kQYJrS_rts0f5xFfY7m0TM7Lsy3ySzzN" }
+            ];
+
+            // State
+            let currentTheme = localStorage.getItem('theme') || 'light';
+            let searchQuery = '';
+            let filteredData = [...ebookData];
+
+            // DOM Elements
+            const track = document.getElementById('gridTrack');
+            const wrapper = document.getElementById('gridWrapper');
+            const pdfOverlay = document.getElementById('pdfViewer');
+            const pdfFrame = document.getElementById('pdfFrame');
+            const pdfTitle = document.getElementById('pdfTitle');
+            const searchInput = document.getElementById('searchInput');
+            const clearSearch = document.getElementById('clearSearch');
+            const themeToggle = document.getElementById('themeToggle');
+            const footerLink = document.getElementById('footerLink');
+            const logoTitle = document.getElementById('logoTitle');
+            const popupOverlay = document.getElementById('popupOverlay');
+            const popupClose = document.getElementById('popupClose');
+
+            let currentFileId = '';
+            let currentJudul = '';
+
+            // Helper functions
+            function getThumbnailUrl(fileId) {
+                return `https://drive.google.com/thumbnail?id=${fileId}&sz=w400`;
+            }
+
+            function getPdfPreviewUrl(fileId) {
+                return `https://drive.google.com/file/d/${fileId}/preview`;
+            }
+
+            function addToHistory(fileId, judul) {
+                let readingHistory = JSON.parse(localStorage.getItem('readingHistory') || '[]');
+                const entry = { fileId, judul, date: new Date().toISOString() };
+                readingHistory = readingHistory.filter(h => h.fileId !== fileId);
+                readingHistory.unshift(entry);
+                if (readingHistory.length > 50) readingHistory.pop();
+                localStorage.setItem('readingHistory', JSON.stringify(readingHistory));
+            }
+
+            // Render Covers - Grid Mode
+            function renderCovers() {
+                const data = filteredData;
+                track.innerHTML = '';
+
+                if (data.length === 0) {
+                    track.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px 0;color:var(--text-secondary);">
+                        <i class="fas fa-search" style="font-size:2rem;display:block;margin-bottom:12px;"></i>
+                        Tidak ada hasil untuk "<strong>${searchQuery}</strong>"
+                    </div>`;
+                    return;
+                }
+
+                data.forEach((book, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'cover-card';
+                    card.dataset.index = index;
+                    card.style.animationDelay = `${index * 0.05}s`;
+
+                    const coverDiv = document.createElement('div');
+                    coverDiv.className = 'cover-img';
+
+                    const img = document.createElement('img');
+                    img.className = 'pdf-thumbnail';
+                    img.src = getThumbnailUrl(book.fileId);
+                    img.alt = book.judul;
+                    img.loading = 'lazy';
+
+                    const loadingDiv = document.createElement('div');
+                    loadingDiv.className = 'loading-cover';
+                    loadingDiv.textContent = '📄';
+
+                    img.onload = () => { loadingDiv.style.display = 'none'; };
+                    img.onerror = () => { loadingDiv.style.display = 'flex'; };
+
+                    coverDiv.appendChild(img);
+                    coverDiv.appendChild(loadingDiv);
+
+                    const judulEl = document.createElement('div');
+                    judulEl.className = 'judul';
+                    judulEl.textContent = book.judul;
+
+                    const penulisEl = document.createElement('div');
+                    penulisEl.className = 'penulis';
+                    penulisEl.textContent = book.penulis || 'Cerita CD';
+
+                    const btnBaca = document.createElement('button');
+                    btnBaca.className = 'btn-baca';
+                    btnBaca.innerHTML = '<i class="fas fa-book-open"></i> Baca';
+                    btnBaca.dataset.fileId = book.fileId;
+                    btnBaca.dataset.judul = book.judul;
+
+                    btnBaca.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const fileId = this.dataset.fileId;
+                        const judul = this.dataset.judul;
+                        openPdfViewer(fileId, judul);
+                    });
+
+                    card.appendChild(coverDiv);
+                    card.appendChild(judulEl);
+                    card.appendChild(penulisEl);
+                    card.appendChild(btnBaca);
+                    track.appendChild(card);
+                });
+            }
+
+            // Search
+            function filterData(query) {
+                searchQuery = query.toLowerCase().trim();
+                filteredData = ebookData.filter(book =>
+                    book.judul.toLowerCase().includes(searchQuery)
+                );
+                renderCovers();
+                if (searchQuery) {
+                    clearSearch.classList.add('visible');
+                } else {
+                    clearSearch.classList.remove('visible');
+                }
+                wrapper.scrollTop = 0;
+            }
+
+            // POPUP
+            function openPopup() {
+                popupOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closePopup() {
+                popupOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            // PDF VIEWER
+            function openPdfViewer(fileId, judul) {
+                if (!fileId) return;
+                currentFileId = fileId;
+                currentJudul = judul || 'Ebook';
+                const pdfUrl = getPdfPreviewUrl(fileId);
+                pdfFrame.src = pdfUrl;
+                pdfTitle.innerHTML = `${judul} <span>• Halaman 1</span>`;
+                pdfOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                addToHistory(fileId, judul);
+            }
+
+            function closePdfViewer() {
+                pdfOverlay.classList.remove('active');
+                pdfFrame.src = '';
+                document.body.style.overflow = '';
+            }
+
+            // Theme
+            function toggleTheme() {
+                const current = document.documentElement.getAttribute('data-theme');
+                const newTheme = current === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                themeToggle.innerHTML = newTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            }
+
+            function applyTheme(theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+                themeToggle.innerHTML = theme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            }
+
+            // Event Listeners
+            searchInput.addEventListener('input', (e) => {
+                filterData(e.target.value);
+            });
+
+            clearSearch.addEventListener('click', () => {
+                searchInput.value = '';
+                filterData('');
+                searchInput.focus();
+            });
+
+            themeToggle.addEventListener('click', toggleTheme);
+
+            // Logo click - buka popup
+            logoTitle.addEventListener('click', openPopup);
+
+            // Popup close
+            popupClose.addEventListener('click', closePopup);
+            popupOverlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closePopup();
+                }
+            });
+
+            // PDF close
+            document.getElementById('closePdfBtn').addEventListener('click', closePdfViewer);
+            document.getElementById('closePdfBtnAlt').addEventListener('click', closePdfViewer);
+
+            // Footer link
+            footerLink.addEventListener('click', function(e) {
+                // Biarkan link berfungsi normal
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (pdfOverlay.classList.contains('active')) {
+                        closePdfViewer();
+                    }
+                    if (popupOverlay.classList.contains('active')) {
+                        closePopup();
+                    }
+                }
+            });
+
+            // Init
+            applyTheme(currentTheme);
+            renderCovers();
+
+            console.log('Cerita CD Grid Mode siap!');
+            console.log(`📚 ${ebookData.length} cerita tersedia`);
+            console.log('Klik logo "Cerita CD" untuk melihat link lainnya');
+        })();
+    </script>
+</body>
+</html>
